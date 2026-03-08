@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KanJi 日语听读学习页</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=M+PLUS+Rounded+1c:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {--background: oklch(0.985 0.01 240);
+            --background-oklch: oklch(0.985 0.01 240);
+            --foreground: oklch(0.20 0.04 250);
+            --foreground-oklch: oklch(0.20 0.04 250);--card: oklch(1 0 0);
+            --card-oklch: oklch(1 0 0);
+            --card-foreground: oklch(0.20 0.04 250);--primary: oklch(0.58 0.18 255);
+            --primary-oklch: oklch(0.58 0.18 255);
+            --primary-foreground: oklch(0.99 0.01 255);--secondary: oklch(0.88 0.15 145);
+            --secondary-oklch: oklch(0.88 0.15 145);
+            --secondary-foreground: oklch(0.35 0.1 150);--accent: oklch(0.72 0.16 25);
+            --accent-oklch: oklch(0.72 0.16 25);
+            --accent-foreground: oklch(0.99 0.01 25);
+            --muted: oklch(0.95 0.02 250);
+            --muted-foreground: oklch(0.50 0.05 250);
+            --border: oklch(0.93 0.02 245);
+            --sidebar: oklch(0.97 0.015 250);
+            --sidebar-foreground: oklch(0.25 0.04 250);
+            --sidebar-accent: oklch(0.92 0.04 250);
+            --sidebar-primary: oklch(0.58 0.18 255);
+            --sidebar-border: oklch(0.93 0.02 245);
+        }
+        .dark {--background: oklch(0.15 0.03 260);
+            --background-oklch: oklch(0.15 0.03 260);
+            --foreground: oklch(0.95 0.01 260);
+            --foreground-oklch: oklch(0.95 0.01 260);
+            --card: oklch(0.20 0.03 260);
+            --card-oklch: oklch(0.20 0.03 260);
+            --card-foreground: oklch(0.95 0.01 260);
+            --primary: oklch(0.70 0.14 250);
+            --primary-oklch: oklch(0.70 0.14 250);
+            --primary-foreground: oklch(0.1 0.02 260);
+            --secondary: oklch(0.35 0.08 145);
+            --secondary-oklch: oklch(0.35 0.08 145);
+            --secondary-foreground: oklch(0.9 0.05 145);
+            --accent: oklch(0.75 0.15 30);
+            --accent-oklch: oklch(0.75 0.15 30);
+            --accent-foreground: oklch(0.1 0.02 30);
+            --muted: oklch(0.25 0.03 260);
+            --muted-foreground: oklch(0.75 0.02 260);
+            --border: oklch(0.28 0.03 260);
+            --sidebar: oklch(0.18 0.03 260);
+            --sidebar-border: oklch(0.25 0.03 260);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "var(--background-oklch)",
+                        foreground: "var(--foreground-oklch)",
+                        card: {
+                            DEFAULT: "var(--card-oklch)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary-oklch)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary-oklch)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent-oklch)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        border: "var(--border)",
+                        sidebar: {
+                            DEFAULT: "var(--sidebar)",
+                            foreground: "var(--sidebar-foreground)",
+                            accent: "var(--sidebar-accent)",
+                            border: "var(--sidebar-border)",
+                            primary: "var(--sidebar-primary)"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "japanese": ["M PLUS Rounded 1c", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "3rem", 
+                        "3xl": "2.5rem" 
+                    },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(90, 80, 255, 0.15)",
+                        "button": "0 4px 0px 0px color-mix(in srgb, var(--primary-oklch), black 20%)",
+                        "button-secondary": "0 4px 0px 0px color-mix(in srgb, var(--secondary-oklch), black 20%)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', 'M PLUS Rounded 1c', sans-serif;
+            background-color: var(--background-oklch);
+            color: var(--foreground-oklch);
+        }
+        .japanese-text {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+        }.scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .active-word:hover {
+            background-color: color-mix(in srgb, var(--secondary-oklch), transparent 80%);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: var(--border);
+            border-radius: 20px;
+        }
+        .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+            background-color: var(--muted-foreground);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground overflow-hidden h-screen flex flex-col">
+<header class="h-16 shrink-0 border-b border-border bg-card dark:bg-card flex items-center justify-between px-6 z-20">
+<div class="flex items-center gap-3">
+<div class="h-10 w-auto flex items-center">
+<img alt="KanJi Logo" class="h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1sfKpQhseVVfKvSbh7wQxUFEGsM9NTJx7gS0olIoBYqUQlTp0FaccbjJM8-c7EfUSCWPSgxQLdvH5khNwbBWLktZO2IuGiLJzGC-qVKdNempHq-KXw3NXWWQ3G8MpSEt1wBXHb60k8v2iD2rw6zVyEyBqPK4MTR1HM5Dvk3k64lUcOtBijlSPSTWeGRrTVAFJhtFgDIeg7pZiqEEjPBwkGseIwBvYFXxsXyWfTDK4NqxskKL3z8NZ2DSJBzBkPOOLUV3OHJB0zFw"/>
+</div>
+<h1 class="text-xl md:text-2xl font-bold tracking-tight text-foreground">KanJi 日语听读</h1>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-20 lg:w-64 hidden md:flex flex-col border-r border-sidebar-border bg-sidebar py-6 gap-6 overflow-y-auto">
+<div class="flex flex-col gap-2 px-3">
+<a class="flex items-center gap-4 px-4 py-3 rounded-2xl text-sidebar-foreground hover:bg-sidebar-accent transition group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">style</span>
+<span class="font-bold hidden lg:block">卡片学习</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-2xl text-sidebar-foreground hover:bg-sidebar-accent transition group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">translate</span>
+<span class="font-bold hidden lg:block">翻译</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-2xl text-sidebar-foreground hover:bg-sidebar-accent transition group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold hidden lg:block">收藏夹</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-2xl text-sidebar-foreground hover:bg-sidebar-accent transition group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">menu_book</span>
+<span class="font-bold hidden lg:block">词库</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-2xl bg-sidebar-accent text-sidebar-primary transition shadow-sm border-2 border-transparent" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-bold hidden lg:block">影子跟写</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-2xl text-sidebar-foreground hover:bg-sidebar-accent transition group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">smart_toy</span>
+<span class="font-bold hidden lg:block">AI</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto relative bg-background p-4 lg:p-8">
+<div class="max-w-[1200px] mx-auto flex flex-col xl:flex-row gap-6 h-full">
+<div class="w-full xl:w-96 flex flex-col gap-6 shrink-0">
+<div class="bg-card p-6 rounded-3xl shadow-sm border border-border flex flex-col h-full min-h-[500px]">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-lg text-foreground flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">queue_music</span>
+                                听力列表
+                            </h4>
+<span class="bg-muted text-muted-foreground text-xs font-bold px-2 py-1 rounded-full">2</span>
+</div>
+<div class="relative mb-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" style="font-size: 20px;">search</span>
+<input class="w-full bg-muted/50 border-transparent focus:border-primary focus:ring-0 focus:bg-background rounded-xl pl-10 pr-4 py-3 text-sm font-bold text-foreground placeholder:text-muted-foreground/70 transition-colors" placeholder="搜索听力..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-4 -mx-2 px-2 scrollbar-hide">
+<button class="shrink-0 bg-primary text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold shadow-button active:shadow-none active:translate-y-[4px] transition-all">动漫</button>
+<button class="shrink-0 bg-card border border-border text-muted-foreground hover:bg-muted hover:text-foreground px-4 py-2 rounded-xl text-xs font-bold transition-colors">新闻</button>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto flex-1 -mr-2 pr-2 custom-scrollbar">
+<div class="flex gap-3 items-center p-3 -mx-3 rounded-2xl bg-secondary/10 border border-secondary/20 cursor-pointer transition">
+<div class="relative w-14 h-14 rounded-xl bg-cover bg-center shrink-0 overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgdkvLyKavswhOjaCmP6kgsZ5Asf6JIwn3bM6LwKw_sDklArIJf1ZnPkkwShhC_4Wgg8u3xkSAi2q1OpwZQcHN2lJ6fFddVbNKicz_98KmSMj72h7qEVfD0a0K32LdGTsw00GKR9mguwslo9WIvigdshYVk8h_ptJNcoDlClIt9Ej8AgNcsj6oXfK6aGDVzClXo1H7SPugchiVbUhRoAnWG36RfFNrmF2MeZmLGelTV_Vv_q-ky4mzZrJQCsoRVLAvLgvIl3AyiMo');">
+<div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg animate-pulse">equalizer</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<p class="text-[10px] font-bold text-primary uppercase bg-primary/10 px-1.5 py-0.5 rounded-md inline-block">动漫</p>
+<span class="text-[10px] font-bold text-secondary-foreground">播放中</span>
+</div>
+<p class="font-bold text-sm leading-tight text-foreground truncate">鬼灭之刃 • 善逸的觉醒</p>
+<p class="text-xs text-muted-foreground mt-1 truncate">S1 E12 • 2:23</p>
+</div>
+</div>
+<div class="flex gap-3 items-center p-3 -mx-3 rounded-2xl hover:bg-muted/50 border border-transparent hover:border-border cursor-pointer transition group">
+<div class="w-14 h-14 rounded-xl bg-cover bg-center shrink-0 group-hover:scale-105 transition-transform" data-alt="Abstract daily news graphic" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA18GdtV1aWqI3RTGwlp-bjd1dLNU6KYTw_G3JYVeLfpUR6i3_FLE_oBxFLRZ1pNpPnGldYGSNtuCclaNsY-H01ewSo3jxFIk3K0kKQi7kxm3Pw1QBz6Jqd-hMBNA4nAKXcqsZiqwktsFzo8ogyUXVY7npZiWnPBXDHbPB_o0vjSlbDXS_gPQcHKq0cNv2TN0SykUwpZIXmYM5oNMtYhYZdHQyfsSgFJXghu0mHIF5S72dOMdHKwg1iu-sqxSnjCcJmXNu8vrLEaFU');"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<p class="text-[10px] font-bold text-muted-foreground uppercase bg-muted px-1.5 py-0.5 rounded-md inline-block">新闻</p>
+</div>
+<p class="font-bold text-sm leading-tight text-foreground group-hover:text-primary transition truncate">东京樱花提前绽放</p>
+<p class="text-xs text-muted-foreground mt-1 truncate">N3 • 2:15</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-6 min-w-0">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">动漫</span>
+<span class="text-muted-foreground text-sm font-medium">鬼灭之刃 • S1 E12</span>
+</div>
+<h2 class="text-2xl md:text-3xl font-bold text-foreground leading-tight">听力练习：善逸的觉醒</h2>
+</div>
+<button class="bg-card hover:bg-muted text-foreground p-3 rounded-full shadow-sm border border-border transition">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="relative group w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl ring-4 ring-card ring-opacity-50">
+<div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Anime scene showing a character with yellow hair and lightning effects in a dark forest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgdkvLyKavswhOjaCmP6kgsZ5Asf6JIwn3bM6LwKw_sDklArIJf1ZnPkkwShhC_4Wgg8u3xkSAi2q1OpwZQcHN2lJ6fFddVbNKicz_98KmSMj72h7qEVfD0a0K32LdGTsw00GKR9mguwslo9WIvigdshYVk8h_ptJNcoDlClIt9Ej8AgNcsj6oXfK6aGDVzClXo1H7SPugchiVbUhRoAnWG36RfFNrmF2MeZmLGelTV_Vv_q-ky4mzZrJQCsoRVLAvLgvIl3AyiMo');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full p-6 shadow-button hover:shadow-none hover:translate-y-[4px] active:scale-95 transition-all transform duration-150 flex items-center justify-center group/btn">
+<span class="material-symbols-outlined text-5xl ml-1 group-hover/btn:scale-110 transition-transform">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col gap-3">
+<div class="group/progress relative h-2 bg-white/20 rounded-full cursor-pointer overflow-hidden hover:h-3 transition-all">
+<div class="absolute left-0 top-0 bottom-0 bg-secondary w-[35%] rounded-full"></div>
+<div class="absolute left-[35%] top-1/2 -translate-y-1/2 size-3 bg-white rounded-full shadow opacity-0 group-hover/progress:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex items-center justify-between text-white">
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold font-mono">0:37 / 2:23</span>
+<button class="hover:text-primary transition"><span class="material-symbols-outlined">replay_10</span></button>
+<button class="hover:text-primary transition"><span class="material-symbols-outlined">forward_10</span></button>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 bg-black/40 hover:bg-black/60 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm transition">
+<span class="material-symbols-outlined text-sm">speed</span> 1.0x
+                                    </button>
+<button class="hover:text-primary transition"><span class="material-symbols-outlined">closed_caption</span></button>
+<button class="hover:text-primary transition"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-card rounded-3xl p-6 lg:p-8 shadow-sm border border-border flex-1 min-h-[300px] flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+<h3 class="font-bold text-lg text-foreground">听力文本</h3>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 space-y-8 scrollbar-hide">
+<div class="group">
+<p class="japanese-text text-xl leading-relaxed text-foreground">
+                                    何だよ、聞こえる音が違う。
+                                </p>
+<p class="text-sm text-muted-foreground mt-2 block">这是什么？听到的声音不一样了。</p>
+</div>
+<div class="group">
+<p class="japanese-text text-xl leading-relaxed text-foreground">
+                                    雷の呼吸… 壱の型
+                                </p>
+<p class="text-sm text-muted-foreground mt-2 block">雷之呼吸... 壹之型</p>
+</div>
+<div class="group">
+<p class="japanese-text text-xl leading-relaxed text-foreground">
+                                    霹靂一閃
+                                </p>
+<p class="text-sm text-muted-foreground mt-2 block">霹雳一闪</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,52 @@
+@layer components {
+
+    /* 滚动条自定义 */
+    .shadow-scroll::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .shadow-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .shadow-scroll::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 4px;
+    }
+
+    .shadow-scroll::-webkit-scrollbar-thumb:hover {
+        background: var(--color-muted-foreground);
+        opacity: 0.3;
+    }
+
+    /* Ruby 文本排版 (Furigana) */
+    .karaoke-text ruby {
+        ruby-position: over;
+    }
+
+    .karaoke-text rt {
+        font-size: 0.5em;
+        color: var(--color-secondary);
+        font-weight: 600;
+        user-select: none;
+        /* 复制文本时防止选中注音 */
+    }
+
+    /* 动画工具类 */
+    .animate-in-up {
+        animation: animate-in-up 0.5s ease-out forwards;
+    }
+
+    @keyframes animate-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KanJi - 登录/注册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=M+PLUS+Rounded+1c:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1d8cf8", // Vibrant Blue from button
+              secondary: "#00f2c3", // Mint accent
+              "background-light": "#e0f7fa", 
+              "background-dark": "#0f172a",
+              "card-light": "#ffffff",
+              "card-dark": "#1e293b",
+              "text-main-light": "#1e293b",
+              "text-main-dark": "#f8fafc",
+              "text-sub-light": "#64748b",
+              "text-sub-dark": "#94a3b8",
+            },
+            fontFamily: {
+              display: ['"Noto Sans SC"', "sans-serif"],
+              japanese: ['"M PLUS Rounded 1c"', "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              "3xl": "1.5rem",
+              "4xl": "2rem",
+            },
+            backgroundImage: {
+                'dot-pattern': 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+                'dot-pattern-dark': 'radial-gradient(#334155 1px, transparent 1px)',
+            }
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        .bg-gradient-mesh {
+            background-color: hsla(180, 50%, 90%, 1);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(189,100%,76%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(160,100%,86%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(180,100%,90%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(210,100%,90%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(190,100%,88%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 100%, hsla(160,100%,85%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 0%, hsla(190,100%,76%,1) 0px, transparent 50%);
+        }
+        .dark .bg-gradient-mesh {
+            background-color: hsla(220, 40%, 10%, 1);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(220,60%,20%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(200,60%,20%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(240,60%,15%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(210,60%,15%,1) 0px, transparent 50%);
+        }.text-highlight {
+            position: relative;
+            z-index: 10;
+        }
+        .text-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: -2px;
+            right: -2px;
+            height: 12px;
+            background-color: #a7f3d0;z-index: -1;
+            opacity: 0.8;
+            border-radius: 4px;
+        }
+        .dark .text-highlight::after {
+            background-color: #059669;opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-gradient-mesh min-h-screen text-text-main-light dark:text-text-main-dark transition-colors duration-300">
+<nav class="w-full py-6 px-8 flex justify-between items-center max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-amber-800 rounded flex items-center justify-center text-white font-bold shadow-md">
+<span class="text-xl">K</span>
+</div>
+<span class="text-2xl font-black tracking-tight text-gray-800 dark:text-white">KanJi</span>
+</div>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary font-medium transition-colors" href="#">首页</a>
+</nav>
+<main class="flex flex-col lg:flex-row items-center justify-center w-full max-w-6xl mx-auto px-4 lg:px-8 py-4 lg:py-12 gap-12 lg:gap-20">
+<div class="w-full lg:w-1/2 flex flex-col gap-8 animate-fade-in-up">
+<div class="relative w-full aspect-[4/3] bg-white/40 dark:bg-white/5 backdrop-blur-sm border border-white/50 dark:border-white/10 rounded-4xl shadow-xl overflow-hidden group">
+<div class="absolute inset-0 bg-dot-pattern dark:bg-dot-pattern-dark bg-[length:20px_20px] opacity-50"></div>
+<div class="absolute top-1/4 left-[10%] w-24 h-40 bg-gradient-to-b from-pink-100 to-rose-50 dark:from-rose-900/40 dark:to-rose-800/20 rounded-full blur-xl opacity-80 transform -rotate-6"></div>
+<div class="absolute bottom-1/4 right-[20%] w-32 h-48 bg-gradient-to-t from-blue-100 to-cyan-50 dark:from-blue-900/40 dark:to-cyan-800/20 rounded-full blur-xl opacity-80 transform rotate-12"></div>
+<div class="absolute bottom-8 left-8 bg-white dark:bg-slate-700 px-6 py-3 rounded-2xl shadow-lg transform transition-transform duration-500 hover:scale-105 border border-gray-100 dark:border-slate-600">
+<span class="font-japanese text-3xl font-bold text-primary dark:text-blue-400">おっす</span>
+</div>
+<div class="absolute top-8 right-8 bg-white dark:bg-slate-700 px-6 py-3 rounded-2xl shadow-lg transform transition-transform duration-500 hover:scale-105 border border-gray-100 dark:border-slate-600">
+<span class="font-japanese text-3xl font-bold text-secondary dark:text-teal-400">こんにちは</span>
+</div>
+</div>
+<div class="space-y-4 px-2">
+<h1 class="text-4xl lg:text-5xl font-black tracking-tight text-gray-900 dark:text-white leading-tight">
+                    更快掌握 <span class="text-highlight">日语</span>
+</h1>
+<p class="text-lg text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                    加入2000万学习者的行列，通过短小精悍的课程掌握汉字、语法和词汇。
+                </p>
+</div>
+</div>
+<div class="w-full lg:w-[420px] flex-shrink-0">
+<div class="bg-card-light dark:bg-card-dark rounded-3xl shadow-2xl p-6 lg:p-8 border border-white/50 dark:border-gray-700">
+<div class="flex bg-gray-100 dark:bg-slate-800 p-1 rounded-xl mb-8">
+<button class="flex-1 py-2 text-sm font-bold text-gray-700 dark:text-gray-200 bg-white dark:bg-slate-600 shadow-sm rounded-lg transition-all">
+                        注册
+                    </button>
+<button class="flex-1 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-all">
+                        登录
+                    </button>
+</div>
+<div class="text-center mb-8">
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">创建您的档案</h2>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">今天开始您的语言之旅，永久免费。</p>
+</div>
+<form class="space-y-5">
+<div class="space-y-1.5">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-300 ml-1" for="username">用户名</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-icons-round text-gray-400 dark:text-gray-500">person</span>
+</div>
+<input class="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border-2 border-gray-100 dark:border-slate-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm font-medium shadow-sm" id="username" placeholder="请输入用户名" type="text"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-300 ml-1" for="password">密码</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-icons-round text-gray-400 dark:text-gray-500">lock</span>
+</div>
+<input class="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border-2 border-gray-100 dark:border-slate-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-sm font-medium shadow-sm" id="password" placeholder="请输入密码" type="password"/>
+</div>
+</div>
+<div class="flex items-center pt-2">
+<input class="h-5 w-5 text-primary border-gray-300 rounded focus:ring-primary dark:bg-slate-700 dark:border-slate-600 dark:checked:bg-primary" id="terms" type="checkbox"/>
+<label class="ml-2 block text-sm font-medium text-gray-600 dark:text-gray-400" for="terms">
+                            我同意条款和隐私政策
+                        </label>
+</div>
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-4 px-4 rounded-2xl shadow-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all transform active:scale-95 text-lg mt-4" type="submit">
+                        创建账户
+                    </button>
+</form>
+<div class="mt-8 text-center">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                        已有账户? <a class="text-primary hover:text-blue-600 dark:hover:text-blue-400 font-bold ml-1 transition-colors" href="#">登录</a>
+</p>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 w-full h-1 bg-gradient-to-r from-blue-400 via-teal-400 to-green-400 dark:from-blue-600 dark:via-teal-600 dark:to-green-600"></div>
+
+</body></html>

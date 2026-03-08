@@ -1,0 +1,287 @@
+@reference "tailwindcss";
+
+@layer components {
+    /* =========================================
+     Listen Read Page (听力阅读页面) Component Styles
+     关联组件:
+     - app/routes/listen-read.tsx
+     - app/components/listen-read/*
+     ========================================= */
+
+    /* --- 页面布局 (Page Layout) --- */
+
+    /* 页面主容器：负责整体布局和滚动控制 */
+    .listen-read-page {
+        @apply flex flex-1 overflow-hidden;
+    }
+
+    /* 页面主要内容区域 */
+    .listen-read-main {
+        @apply flex-1 overflow-y-auto relative bg-background p-4 lg:p-8;
+    }
+
+    /* 内容包装器：限制最大宽度并处理响应式布局 */
+    .listen-read-content-wrapper {
+        @apply max-w-[1200px] flex flex-col xl:flex-row gap-6 h-full;
+    }
+
+    /* 左侧面板：列表区域 (List Panel) */
+    .listen-read-left-panel {
+        @apply w-full xl:w-96 flex flex-col gap-6 shrink-0;
+    }
+
+    /* 右侧面板：播放器与文本区域 (Player & Script Panel) */
+    .listen-read-right-panel {
+        @apply flex-1 flex flex-col gap-6;
+    }
+
+    /* --- 听力列表组件 (Listening List) --- */
+
+    /* 列表卡片容器 */
+    .listening-list-card {
+        @apply flex flex-col h-full min-h-[500px] p-6 rounded-3xl shadow-sm border border-border bg-card text-card-foreground;
+    }
+
+    /* 列表头部区域 */
+    .listening-list-header {
+        @apply flex items-center justify-between mb-4;
+    }
+
+    /* 列表标题 */
+    .listening-list-title {
+        @apply font-bold text-lg text-foreground flex items-center gap-2;
+    }
+
+    /* 列表计数器 */
+    .listening-list-counter {
+        @apply bg-muted text-muted-foreground text-xs font-bold px-2 py-1 rounded-full;
+    }
+
+    /* 搜索框包装器 */
+    .listening-list-search-wrapper {
+        @apply relative mb-4;
+    }
+
+    /* 搜索图标 */
+    .listening-list-search-icon {
+        @apply absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5;
+    }
+
+    /* 搜索输入框 */
+    .listening-list-search-input {
+        @apply w-full bg-muted/50 border-transparent focus:border-primary focus:ring-0 focus:bg-background rounded-xl pl-10 pr-4 py-6 text-sm font-bold placeholder:text-muted-foreground/70 transition-colors;
+    }
+
+    /* 过滤器按钮行 */
+    .listening-list-filter-row {
+        @apply flex gap-2 overflow-x-auto pb-4 -mx-2 px-2;
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+        /* IE and Edge */
+    }
+
+    .listening-list-filter-row::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+
+    /* 过滤器按钮 - 基础样式（未激活） */
+    .listening-list-filter-btn {
+        @apply shrink-0 bg-card border border-border text-muted-foreground hover:bg-muted hover:text-foreground px-4 py-2 rounded-xl text-xs font-bold transition-all;
+    }
+
+    /* 过滤器按钮 - 激活状态 */
+    .listening-list-filter-btn.active {
+        @apply bg-primary text-primary-foreground border-primary;
+        box-shadow: 0 4px 0 0 oklch(0.45 0.18 255);
+    }
+
+    /* 过滤器按钮 - 点击效果 */
+    .listening-list-filter-btn.active:active {
+        @apply translate-y-[4px];
+        box-shadow: none;
+    }
+
+    /* 列表项 - 基础样式 */
+    /* 注意：hover 效果和 active 状态通过 modifiers 处理 */
+    .listening-list-item {
+        @apply flex gap-3 items-center p-3 rounded-2xl cursor-pointer transition border border-transparent hover:bg-muted/50 hover:border-border;
+    }
+
+    /* 列表项 - 激活状态 (Active) */
+    .listening-list-item.active {
+        @apply bg-secondary/10 border-secondary/20 hover:bg-secondary/10;
+    }
+
+    /* 封面图容器 */
+    .listening-list-cover {
+        @apply relative w-14 h-14 rounded-xl bg-cover bg-center shrink-0 overflow-hidden;
+    }
+
+    /* 封面图播放叠加层 */
+    .listening-list-cover-overlay {
+        @apply absolute inset-0 bg-black/30 flex items-center justify-center;
+    }
+
+    /* 列表项标签 - 基础 */
+    .listening-list-tag {
+        @apply text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md inline-block;
+    }
+
+    /* 列表项标签 - 激活状态 */
+    .listening-list-tag.active {
+        @apply text-primary bg-primary/10;
+    }
+
+    /* 列表项标签 - 非激活状态 */
+    .listening-list-tag.inactive {
+        @apply text-muted-foreground bg-muted;
+    }
+
+    /* 列表项标题 */
+    .listening-list-item-title {
+        @apply font-bold text-sm leading-tight truncate;
+    }
+
+    /* 列表项标题 - 激活状态 */
+    .listening-list-item-title.active {
+        @apply text-foreground;
+    }
+
+    /* 列表项标题 - 悬浮状态下的文本颜色变化 */
+    /* 需要配合父级 group 使用，或者直接作用于元素 */
+    .listening-list-item-title-hover {
+        @apply group-hover:text-primary;
+    }
+
+    /* --- 媒体播放器组件 (Media Player) --- */
+
+    /* 播放器容器 */
+    .media-player-container {
+        @apply flex flex-col gap-6;
+    }
+
+    /* 播放器头部信息 */
+    .media-player-header-info {
+        @apply flex items-center gap-2 mb-2;
+    }
+
+    /* 播放器类别标签 */
+    .media-player-tag {
+        @apply bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider;
+    }
+
+    /* 播放器集数信息 */
+    .media-player-episode {
+        @apply text-muted-foreground text-sm font-medium;
+    }
+
+    /* 播放器主标题 */
+    .media-player-title {
+        @apply text-2xl md:text-3xl font-bold text-foreground leading-tight;
+    }
+
+    /* 播放器主视觉包装器 */
+    /* 注意：group 类必须保留在 JSX 中 */
+    .media-player-visual-wrapper {
+        @apply relative w-[600px] h-[300px] bg-black rounded-3xl overflow-hidden shadow-2xl ring-4 ring-card/50;
+
+    }
+
+    /* 封面背景图 - 带有缩放动画 */
+    .media-player-bg-image {
+        @apply absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105;
+    }
+
+    /* 渐变遮罩 */
+    .media-player-gradient-overlay {
+        @apply absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent;
+    }
+
+    /* 中央播放按钮容器 */
+    .media-player-center-controls {
+        @apply absolute inset-0 flex items-center justify-center;
+    }
+
+    /* 播放/暂停按钮 */
+    .media-player-play-btn {
+        @apply w-20 h-20 rounded-full p-0 hover:translate-y-[4px] active:scale-95 transition-all text-white bg-primary hover:bg-primary/90 flex items-center justify-center;
+        box-shadow: 0 4px 0 0 oklch(0.45 0.18 255);
+        /* 按钮底部阴影 */
+    }
+
+    .media-player-play-btn:hover {
+        box-shadow: none;
+    }
+
+    /* 底部控制栏区域 */
+    .media-player-bottom-bar {
+        @apply absolute bottom-0 left-0 right-0 p-6 flex flex-col gap-3;
+    }
+
+    /* 进度条包装器 */
+    /* 注意：group/progress 类必须保留在 JSX 中 */
+    .media-player-progress-wrapper {
+        @apply relative cursor-pointer;
+    }
+
+    /* 进度条样式 */
+    .media-player-slider {
+        @apply w-full hover:scale-y-110 transition-transform;
+    }
+
+    /* 底部工具行 */
+    .media-player-tools-row {
+        @apply flex items-center justify-between text-white;
+    }
+
+    /* 倍速按钮 */
+    .media-player-speed-btn {
+        @apply flex items-center gap-1 bg-black/40 hover:bg-black/60 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm transition;
+    }
+
+    /* --- 文本视图组件 (Script View) --- */
+
+    /* 文本卡片容器 */
+    .script-view-card {
+        @apply flex flex-col flex-1 min-h-[300px] p-6 lg:p-8 rounded-3xl shadow-sm border border-border bg-card text-card-foreground;
+    }
+
+    /* 文本头部 */
+    .script-view-header {
+        @apply flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4 mb-4;
+    }
+
+    /* 文本标题 */
+    .script-view-title {
+        @apply font-bold text-lg text-foreground;
+    }
+
+    /* 单行文本容器 */
+    /* 注意：group 类必须保留在 JSX 中 */
+    .script-view-line-item {
+        @apply mb-8;
+        /* space-y-8 替代方案，建议在父级 flex/grid 或直接 margin */
+    }
+
+    /* 日文文本样式 */
+    .script-view-japanese {
+        @apply text-xl leading-relaxed transition-colors;
+    }
+
+    /* 日文文本 - 激活状态 */
+    .script-view-japanese.active {
+        @apply text-primary font-bold;
+    }
+
+    /* 日文文本 - 普通状态 */
+    .script-view-japanese.inactive {
+        @apply text-foreground;
+    }
+
+    /* 中文文本样式 */
+    .script-view-chinese {
+        @apply text-sm text-muted-foreground mt-2 block;
+    }
+}

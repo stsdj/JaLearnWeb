@@ -1,0 +1,87 @@
+@reference "tailwindcss";
+
+@layer components {
+    /* =========================================
+     Search/Learning Page Component Styles
+     关联组件: app/features/search/components/*
+     ========================================= */
+
+    /* --- 侧边栏 (Sidebar) --- */
+
+    /* 侧边栏主容器 - 玻璃拟态背景和模糊效果，占据页面左半部分 */
+    .search-sidebar-container {
+        @apply w-full md:w-1/2 h-[45vh] md:h-full flex flex-col border-b md:border-b-0 md:border-r border-border bg-card/30 backdrop-blur-sm;
+    }
+
+    /* 搜索框外部包装器 - 带有底部边框 */
+    .search-input-wrapper {
+        @apply p-4 flex flex-col gap-4 border-b border-border bg-background/50;
+    }
+
+    /* 侧边栏搜索输入框 - 圆角风格 */
+    .search-sidebar-input {
+        @apply block w-full rounded-full border-border bg-background py-2.5 pl-11 pr-10 text-foreground shadow-sm placeholder:text-muted-foreground focus-visible:ring-primary;
+    }
+
+    /* 结果列表卡片项 - 基础样式，长条状水平布局 */
+    .search-card-item {
+        @apply flex cursor-pointer items-center gap-4 px-6 py-4 border-b border-border/20 bg-transparent shadow-none transition-colors w-full rounded-none hover:bg-muted/30;
+    }
+
+    /* 结果列表卡片项 - 激活状态 (Active) */
+    .search-card-item.active {
+        @apply bg-blue-50/50 dark:bg-blue-900/10 border-l-4 border-l-primary border-b-border/20 pl-[20px];
+    }
+
+    /* 结果列表卡片项 - 非激活状态 (Inactive) */
+    .search-card-item.inactive {
+        @apply bg-transparent border-l-4 border-l-transparent pl-[20px];
+    }
+
+    /* 卡片左侧图标容器 - 圆形样式 */
+    .search-card-icon {
+        @apply flex size-11 shrink-0 items-center justify-center rounded-full border border-border/60 bg-white dark:bg-card text-muted-foreground font-bold shadow-sm transition-colors group-hover:border-primary/50 group-hover:text-primary;
+    }
+
+    /* --- 详情视图 (Detail View) --- */
+
+    /* 详情页主容器 - 占据页面右半部分 */
+    .detail-main-container {
+        @apply w-full h-auto flex-1 md:h-full flex flex-col overflow-hidden bg-background/30;
+    }
+
+    /* 顶部固定头部区域 - 带有模糊效果 */
+    .detail-header-sticky {
+        @apply p-8 pb-6 border-b border-border/50 bg-background/50 backdrop-blur-sm sticky top-0 z-10;
+    }
+
+    /* 日语大标题 */
+    .detail-word-title {
+        @apply text-6xl font-bold text-foreground;
+    }
+
+    /* 标签 Badge - 通用样式 */
+    .detail-tag-badge {
+        @apply rounded-sm ring-1 ring-inset transition-colors;
+    }
+
+    /* 简明释义容器 */
+    .detail-simple-definition {
+        @apply rounded-xl bg-muted/30 p-5 border border-border/50;
+    }
+
+    /* 详细释义折叠项容器 */
+    .detail-accordion-item {
+        @apply bg-card border border-border rounded-xl shadow-sm px-0 overflow-hidden;
+    }
+
+    /* 折叠项触发器 - 自定义样式覆盖默认下划线 */
+    .detail-accordion-trigger {
+        @apply hover:no-underline px-4 py-4 bg-muted/30 hover:bg-muted/50 transition-colors border-b-0 data-[state=open]:border-b data-[state=open]:border-border/50;
+    }
+
+    /* 例句行容器 */
+    .detail-example-row {
+        @apply flex gap-3 p-0;
+    }
+}

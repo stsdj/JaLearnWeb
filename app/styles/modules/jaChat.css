@@ -1,0 +1,128 @@
+/* JaChat 模块样式 */
+.jachat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    /* 类似图片的浅蓝色背景 */
+    font-family: 'Inter', sans-serif;
+}
+
+.message-list {
+    flex: 1;
+    padding: 20px;
+}
+
+/* 用户消息 */
+.message-bubble-user {
+    background-color: #1a73e8;
+    /* 蓝色气泡 */
+    color: white;
+    border-radius: 18px 18px 0 18px;
+    /* 圆角，右下角尖锐？或者标准气泡 */
+    padding: 12px 16px;
+    max-width: 80%;
+    margin-left: auto;
+    font-size: 15px;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 机器人消息 */
+.bot-message-container {
+    display: flex;
+    gap: 12px;
+    max-width: 85%;
+    align-items: flex-start;
+}
+
+.bot-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #1a73e8;
+    /* 默认回退颜色 */
+}
+
+/* 词汇卡片样式 */
+.vocab-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e1e4e8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    width: 100%;
+}
+
+.vocab-card-header {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vocab-card-content {
+    padding: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+
+
+/* 底部操作 */
+.message-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+    width: 50%;
+}
+
+/* 输入区域 */
+.chat-input-area {
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: fixed;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+
+.quick-replies {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.input-row {
+    background: white;
+    border-radius: 20px;
+    padding: 16px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 860px;
+    /* 大致与容器最大宽度对齐 */
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.input-row input {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.input-row input:focus-visible {
+    outline: none;
+}

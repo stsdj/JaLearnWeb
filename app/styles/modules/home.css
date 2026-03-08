@@ -1,0 +1,57 @@
+@layer components {
+    /* =========================================
+     Home Page Component Styles
+     关联组件: app/routes/home.tsx
+     ========================================= */
+
+    /* --- 搜索部分 (Search Section) --- */
+
+    /* 首页圆形搜索输入框 - 覆盖默认 Input 样式以获得更圆润的视觉 */
+    .home-search-input {
+        @apply h-16 w-full rounded-full border-2 bg-background pl-14 pr-16 text-lg shadow-sm hover:border-primary/50 focus-visible:border-primary focus-visible:ring-0 transition-all;
+    }
+
+    /* 搜索框容器 - 限制最大宽度并提供相对定位上下文 */
+    .home-search-container {
+        @apply relative w-full max-w-3xl z-20;
+    }
+
+    /* --- 统计卡片 (Stats Cards) --- */
+
+    /* 统计指标卡片 - 基础容器样式 */
+    .home-stat-card {
+        @apply flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all hover:-translate-y-1 hover:shadow-md cursor-default text-center;
+    }
+
+    /* 统计卡片图标容器 - 圆形背景 */
+    .home-stat-icon-wrapper {
+        @apply flex size-12 items-center justify-center rounded-full transition-colors;
+    }
+
+    /* 统计数值文本 */
+    .home-stat-value {
+        @apply text-2xl font-bold;
+    }
+
+    /* 统计标签文本 */
+    .home-stat-label {
+        @apply text-xs font-bold uppercase tracking-wide text-muted-foreground;
+    }
+
+    /* --- 推荐卡片 (Recommendation Cards) --- */
+
+    /* 推荐内容基础卡片 - 带有悬浮效果 */
+    .home-recommend-card {
+        @apply flex flex-col h-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg relative cursor-pointer;
+    }
+
+    /* 卡片图片容器 - 保持比例并处理遮罩 */
+    .home-card-image-wrapper {
+        @apply relative h-32 w-full overflow-hidden bg-muted block;
+    }
+
+    /* 卡片内部图片 - 悬浮放大效果 */
+    .home-card-image {
+        @apply h-full w-full object-cover transition-transform duration-500;
+    }
+}

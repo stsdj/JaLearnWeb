@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KanJi 日本语 - 主页</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+    :root {--background: oklch(0.985 0.01 240);
+      --foreground: oklch(0.20 0.04 250);--card: oklch(1 0 0);
+      --card-foreground: oklch(0.20 0.04 250);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.20 0.04 250);--primary: oklch(0.58 0.18 255);
+      --primary-foreground: oklch(0.99 0.01 255);--secondary: oklch(0.88 0.15 145);
+      --secondary-foreground: oklch(0.35 0.1 150);--accent: oklch(0.72 0.16 25);
+      --accent-foreground: oklch(0.99 0.01 25);
+      --muted: oklch(0.95 0.02 250);
+      --muted-foreground: oklch(0.50 0.05 250);
+      --destructive: oklch(0.60 0.18 25);
+      --destructive-foreground: oklch(1 0 0);--border: oklch(0.93 0.02 245);
+      --input: oklch(0.93 0.02 245);
+      --ring: oklch(0.58 0.18 255);--chart-1: oklch(0.60 0.18 255);--chart-2: oklch(0.85 0.15 145);--chart-3: oklch(0.75 0.15 25);--chart-4: oklch(0.85 0.12 200);--chart-5: oklch(0.65 0.15 280);--sidebar: oklch(0.97 0.015 250);
+      --sidebar-foreground: oklch(0.25 0.04 250);
+      --sidebar-primary: oklch(0.58 0.18 255);
+      --sidebar-primary-foreground: oklch(1 0 0);
+      --sidebar-accent: oklch(0.92 0.04 250);
+      --sidebar-accent-foreground: oklch(0.58 0.18 255);
+      --sidebar-border: oklch(0.93 0.02 245);
+      --sidebar-ring: oklch(0.58 0.18 255);--radius: 1rem;
+    }
+    .dark {--background: oklch(0.15 0.03 260);
+      --foreground: oklch(0.95 0.01 260);
+      --card: oklch(0.20 0.03 260);
+      --card-foreground: oklch(0.95 0.01 260);
+      --primary: oklch(0.70 0.14 250);
+      --primary-foreground: oklch(0.1 0.02 260);
+      --secondary: oklch(0.35 0.08 145);
+      --secondary-foreground: oklch(0.9 0.05 145);
+      --accent: oklch(0.75 0.15 30);
+      --accent-foreground: oklch(0.1 0.02 30);
+      --muted: oklch(0.25 0.03 260);
+      --muted-foreground: oklch(0.75 0.02 260);
+      --border: oklch(0.28 0.03 260);
+      --input: oklch(0.28 0.03 260);
+      --sidebar: oklch(0.18 0.03 260);
+      --sidebar-border: oklch(0.25 0.03 260);
+    }
+    body {
+        font-family: 'Lexend', 'Noto Sans SC', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "primary-foreground": "var(--primary-foreground)",
+                        "secondary": "var(--secondary)",
+                        "secondary-foreground": "var(--secondary-foreground)",
+                        "accent": "var(--accent)",
+                        "accent-foreground": "var(--accent-foreground)",
+                        "background": "var(--background)",
+                        "foreground": "var(--foreground)",
+                        "card": "var(--card)",
+                        "card-foreground": "var(--card-foreground)",
+                        "muted": "var(--muted)",
+                        "muted-foreground": "var(--muted-foreground)",
+                        "border": "var(--border)",
+                        "sidebar": "var(--sidebar)",
+                        "sidebar-border": "var(--sidebar-border)",
+                        "chart-1": "var(--chart-1)",
+                        "chart-2": "var(--chart-2)",
+                        "chart-3": "var(--chart-3)",
+                        "chart-4": "var(--chart-4)",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "var(--radius)", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-foreground transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex flex-col items-center w-full max-w-4xl mx-auto px-4 md:px-8 py-12 md:py-20 gap-10">
+<div class="flex flex-col items-center w-full gap-8">
+<div class="flex items-center gap-4 text-foreground cursor-default animate-in fade-in zoom-in duration-500">
+<div class="size-16 md:size-20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl md:text-7xl">temple_buddhist</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">KanJi 日本语</h1>
+</div>
+<div class="w-full max-w-2xl relative z-10 group">
+<div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-muted-foreground text-3xl group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input autofocus="" class="w-full bg-card hover:bg-muted/30 focus:bg-card border-2 border-border hover:border-primary/50 focus:border-primary rounded-full py-5 pl-16 pr-16 text-lg md:text-xl shadow-xl shadow-primary/5 outline-none transition-all placeholder:text-muted-foreground/70" placeholder="搜索日语词汇、语法或例句..."/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<button class="size-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground flex items-center justify-center transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3 text-center">
+<p class="text-lg md:text-xl font-bold text-muted-foreground">你好，Alex！今天也是学习日语的好日子。</p>
+<button class="text-primary hover:text-primary/80 font-bold text-sm bg-primary/10 px-3 py-1.5 rounded-full transition-colors flex items-center gap-1">
+                继续学习
+                <span class="material-symbols-outlined text-base">resume</span>
+</button>
+</div>
+</div>
+<main class="w-full flex flex-col gap-10">
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+<div class="bg-card text-card-foreground p-5 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 flex flex-col gap-2 group items-center text-center">
+<div class="size-12 rounded-full bg-chart-1/10 flex items-center justify-center text-chart-1 group-hover:bg-chart-1 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">mic</span>
+</div>
+<div>
+<p class="text-2xl font-bold">92.5</p>
+<p class="text-xs text-muted-foreground font-bold uppercase tracking-wide">平均分</p>
+</div>
+</div>
+<div class="bg-card text-card-foreground p-5 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 flex flex-col gap-2 group items-center text-center">
+<div class="size-12 rounded-full bg-chart-2/10 flex items-center justify-center text-chart-2 group-hover:bg-chart-2 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">collections_bookmark</span>
+</div>
+<div>
+<p class="text-2xl font-bold">1,204</p>
+<p class="text-xs text-muted-foreground font-bold uppercase tracking-wide">收藏单词</p>
+</div>
+</div>
+<div class="bg-card text-card-foreground p-5 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 flex flex-col gap-2 group items-center text-center">
+<div class="size-12 rounded-full bg-chart-3/10 flex items-center justify-center text-chart-3 group-hover:bg-chart-3 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">format_quote</span>
+</div>
+<div>
+<p class="text-2xl font-bold">856</p>
+<p class="text-xs text-muted-foreground font-bold uppercase tracking-wide">例句库</p>
+</div>
+</div>
+<div class="bg-card text-card-foreground p-5 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 flex flex-col gap-2 group items-center text-center">
+<div class="size-12 rounded-full bg-chart-4/10 flex items-center justify-center text-chart-4 group-hover:bg-chart-4 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">edit_note</span>
+</div>
+<div>
+<p class="text-2xl font-bold">42</p>
+<p class="text-xs text-muted-foreground font-bold uppercase tracking-wide">创建笔记</p>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent">recommend</span>
+<h2 class="text-lg font-bold text-center">为你推荐</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="bg-card text-card-foreground rounded-xl border border-border shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 group flex flex-col relative overflow-hidden h-full">
+<div class="absolute top-0 right-0 p-3 z-10">
+<span class="bg-card/80 backdrop-blur text-[10px] font-bold px-2 py-0.5 rounded text-accent border border-accent/20">N4</span>
+</div>
+<div class="p-6 flex flex-col items-center justify-center flex-1 text-center bg-gradient-to-b from-accent/5 to-transparent">
+<h3 class="text-4xl font-extrabold text-foreground mb-1 font-body">桜</h3>
+<p class="text-base text-accent font-body font-bold mb-2">Sakura</p>
+<p class="text-xs font-medium text-muted-foreground">"今年的樱花真美。"</p>
+</div>
+</div>
+<div class="bg-card text-card-foreground rounded-xl border border-border shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 group flex flex-col overflow-hidden h-full">
+<div class="relative h-32 bg-muted overflow-hidden">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" data-alt="Anime style illustration of a vibrant tokyo street scene at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCTCjosP1lt9V7J-bGbs8LzBWSMp-rUe72UvUJy40ZKBFdSUH359FSyMXsGmMJtKdvoUNVpkDa3Xzp2JsRwztAgAfALinPc7Pm75CKGDeNUYBZV2Cvh6179wwAIXsoYBSZcelLjd7YZ6PbsLB3fcP6mzHzEpUM7lVbgVujWJvd6S77dR-7gQOxHKvkq-bFkp0D5pE3Auch_Rv3pnE-ReBKi_eO05V7N7M4dTtTs7hzIgmX85yOcXa2mf-aXzXyHf9pLeL5cH3SuMI"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/10 transition-colors">
+<div class="size-10 bg-white/90 rounded-full flex items-center justify-center shadow-lg text-primary">
+<span class="material-symbols-outlined text-2xl">play_arrow</span>
+</div>
+</div>
+<span class="absolute top-2 left-2 bg-chart-1 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">听力</span>
+</div>
+<div class="p-4 flex flex-col flex-1 gap-1">
+<h3 class="font-bold text-sm text-foreground line-clamp-1">间谍过家家：第4集</h3>
+<div class="flex gap-2 mt-auto">
+<span class="text-[10px] font-bold bg-muted text-muted-foreground px-1.5 py-0.5 rounded">2 分钟</span>
+</div>
+</div>
+</div>
+<div class="bg-card text-card-foreground rounded-xl border border-border shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 group flex flex-col overflow-hidden h-full">
+<div class="p-4 flex flex-col flex-1">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold text-chart-4 uppercase tracking-wider bg-chart-4/10 px-2 py-0.5 rounded">每日阅读</span>
+<span class="text-[10px] font-bold text-muted-foreground">N3</span>
+</div>
+<h3 class="font-bold text-base text-foreground mb-2 leading-tight">夏日祭重返东京</h3>
+<p class="text-xs text-muted-foreground mb-3 line-clamp-3 leading-relaxed">
+                            在漫长的停办之后，传统的夏日祭终于回归了...
+                        </p>
+<button class="mt-auto w-full py-1.5 rounded-lg bg-muted/50 text-xs font-bold text-chart-4 hover:bg-chart-4 hover:text-white transition-colors">
+                            阅读
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+
+</body></html>

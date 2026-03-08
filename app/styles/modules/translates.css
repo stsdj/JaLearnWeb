@@ -1,0 +1,38 @@
+@reference "tailwindcss";
+
+@layer components {
+    /* 
+   * 翻译页特定样式
+   * 用于增强 Shadcn 组件无法覆盖的高级视觉效果
+   */
+
+    .translate-card-active {
+        @apply ring-2 ring-indigo-600/30 border-indigo-600/50 shadow-indigo-100;
+    }
+
+    .translate-textarea {
+        @apply text-xl lg:text-2xl font-medium leading-relaxed resize-none border-none focus-visible:ring-0 px-0;
+    }
+
+    /* 
+   * 渐变文字效果 (类似原型中的 Logo 或强调色) 
+   */
+    .text-gradient-primary {
+        @apply bg-clip-text text-transparent bg-linear-to-r from-indigo-600 to-indigo-400;
+    }
+}
+
+/* 
+ * 隐藏滚动条但保留滚动功能 
+ */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+}

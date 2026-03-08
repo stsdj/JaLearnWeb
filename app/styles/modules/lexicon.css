@@ -1,0 +1,144 @@
+@layer components {
+    /* =========================================
+     Lexicon Page (词库页面) Component Styles
+     关联组件: app/features/lexicon/components/*
+     ========================================= */
+
+    /* --- 词库列表侧边栏 (Lexicon Sidebar) --- */
+
+    /* 词库侧边栏主容器：负责宽度、边框和背景色 */
+    .lexicon-sidebar-container {
+        @apply w-full border-r border-border bg-sidebar/30 flex flex-col h-full z-10;
+    }
+
+    /* 过滤器按钮基础样式：统一的边框、背景和悬浮效果 */
+    .lexicon-filter-btn {
+        @apply flex-1 justify-between bg-white/50 dark:bg-slate-800/40 border-border text-xs font-medium text-muted-foreground hover:bg-white dark:hover:bg-slate-800 hover:border-primary/30 transition-all;
+    }
+
+    /* 词库列表项：定义基础内边距、圆角和过渡动画 */
+    .lexicon-list-item {
+        @apply flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all duration-200 border border-transparent;
+    }
+
+    /* 词库列表项 - 激活状态 (Active) */
+    .lexicon-list-item-active {
+        @apply bg-primary/10 text-primary border-primary/20 shadow-sm;
+    }
+
+    /* 词库列表项 - 非激活状态 (Inactive) */
+    .lexicon-list-item-inactive {
+        @apply hover:bg-card text-foreground/80 hover:text-foreground hover:border-border/50;
+    }
+
+    /* --- 词库空白状态 (Lexicon Empty State) --- */
+
+    /* 空白状态主容器：负责全屏居中 */
+    .lexicon-empty-container {
+        @apply flex-1 flex flex-col items-center justify-center bg-background/50 h-full;
+    }
+
+    /* 玻璃拟态卡片：核心视觉元素，包含渐变、模糊和投影 */
+    .lexicon-empty-card {
+        @apply absolute inset-0 bg-linear-to-br from-white to-primary/5 dark:from-gray-800 dark:to-gray-950 rounded-[2.5rem] shadow-2xl flex items-center justify-center border border-white/50 dark:border-white/10 transition-transform duration-500 backdrop-blur-sm;
+    }
+
+    /* 空白页主标题：使用渐变文字效果 */
+    .lexicon-empty-title {
+        @apply text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-foreground to-foreground/60 tracking-tight;
+    }
+
+    /* --- 新建词库弹窗 (Lexicon Add Dialog) --- */
+
+    /* 弹窗内容容器：玻璃拟态、圆角和阴影 */
+    .lexicon-add-content {
+        @apply sm:max-w-[480px] rounded-[2rem] border-none shadow-2xl backdrop-blur-xl bg-white/90 dark:bg-slate-900/90;
+    }
+
+    /* 弹窗标题：使用项目标准字体和颜色 */
+    .lexicon-add-title {
+        @apply text-2xl font-bold text-foreground px-1;
+    }
+
+    /* 输入框统一样式：大圆角、灰底、主色聚焦环 */
+    .lexicon-add-input {
+        @apply h-14 rounded-2xl border-border bg-muted/30 px-5 text-base focus-visible:ring-primary/20 transition-all font-medium;
+    }
+
+    /* 提交按钮：项目主色渐变，替换参考图的红色 */
+    .lexicon-add-submit-btn {
+        @apply h-12 px-10 rounded-full font-bold bg-linear-to-r from-primary to-indigo-500 hover:from-primary/90 hover:to-indigo-600 text-white shadow-lg shadow-primary/30 transition-all active:scale-95;
+    }
+
+    /* 取消按钮：幽灵按钮风格 */
+    .lexicon-add-cancel-btn {
+        @apply h-12 px-8 rounded-full font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-all;
+    }
+
+    /* --- 词库详情页 (Lexicon Detail) --- */
+
+    /* 详情页主容器 */
+    .lexicon-detail-container {
+        @apply flex flex-col h-full bg-card;
+    }
+
+    /* 详情页顶部面包屑导航 */
+    .lexicon-detail-breadcrumb {
+        @apply flex items-center gap-2 px-6 pt-6 text-sm text-muted-foreground font-medium;
+    }
+
+    /* 面包屑链接 - 可点击 */
+    .lexicon-detail-breadcrumb-link {
+        @apply hover:text-foreground hover:underline cursor-pointer transition-colors;
+    }
+
+    /* 详情页头部区域：包含标题信息和操作栏 */
+    .lexicon-detail-header {
+        @apply px-6 pb-6 pt-4 space-y-6 border-b border-border;
+    }
+
+    /* 头部主要内容区：左侧图标+信息，右侧操作按钮 */
+    .lexicon-detail-header-main {
+        @apply flex items-start justify-between;
+    }
+
+    /* 头部信息容器：包含图标和文本信息列 */
+    .lexicon-detail-info-wrapper {
+        @apply flex gap-4;
+    }
+
+    /* 详情页封面图片：大尺寸圆角图标 */
+    .lexicon-detail-cover-image {
+        @apply w-20 h-20 rounded-2xl object-cover border border-border/10 shadow-sm bg-yellow-50;
+    }
+
+    /* 标题与用户信息列容器 */
+    .lexicon-detail-text-col {
+        @apply flex flex-col justify-center space-y-2 mt-1;
+    }
+
+    /* 详情页大标题 */
+    .lexicon-detail-title {
+        @apply text-2xl font-bold text-foreground tracking-tight;
+    }
+
+    /* 用户信息行：包含头像和名称 */
+    .lexicon-detail-user-row {
+        @apply flex items-center gap-2 text-sm text-muted-foreground;
+    }
+
+    /* 详情页用户头像：小尺寸 */
+    .lexicon-detail-avatar {
+        @apply w-5 h-5 border border-border rounded-full;
+    }
+
+    /* 编辑按钮容器：右上角定位 */
+    .lexicon-detail-actions {
+        @apply flex gap-2;
+    }
+
+    /* 过滤工具栏行 */
+    .lexicon-detail-filter-row {
+        @apply flex items-center justify-between pt-2;
+    }
+}

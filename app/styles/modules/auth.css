@@ -1,0 +1,94 @@
+@layer components {
+    /* =========================================
+     Auth Page (Login/Register) Component Styles
+     关联组件: app/features/auth/components/auth-layout.tsx
+     注意：group 类必须保留在 HTML 中，用于触发 hover 效果
+     ========================================= */
+
+    /* --- 布局容器 (Main Layout) --- */
+
+    /* 页面主容器：负责全屏背景及桌面端的左右分栏布局 */
+    .auth-page-container {
+        @apply min-h-screen w-full flex flex-col lg:flex-row bg-background;
+    }
+
+    /* 左侧视觉展示区域：包含动画光斑和装饰性内容 */
+    .auth-visual-section {
+        @apply relative w-full lg:w-1/2 flex flex-col justify-center items-center p-8 lg:p-12 overflow-hidden bg-muted/30;
+    }
+
+    /* 右侧表单中心区域：提供表单居中的布局上下文 */
+    .auth-form-section {
+        @apply w-full lg:w-1/2 flex items-center justify-center p-4 lg:p-8;
+    }
+
+    /* 表单包装容器：限制表单的最大宽度并提供垂直间距 */
+    .auth-form-container {
+        @apply w-full max-w-[420px] space-y-6;
+    }
+
+    /* --- 视觉装饰元素 (Visual Elements) --- */
+
+    /* 背景装饰光斑：基础模糊圆斑样式 */
+    .auth-blob {
+        @apply absolute rounded-full blur-3xl;
+    }
+
+    /* 主色调装饰光斑：位于中心，带有呼吸动画 */
+    .auth-blob-primary {
+        @apply top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 opacity-50 animate-pulse;
+    }
+
+    /* 次色调装饰光斑：位于左上角 */
+    .auth-blob-secondary {
+        @apply top-1/4 left-1/4 w-[300px] h-[300px] bg-secondary/20 opacity-60;
+    }
+
+    /* 强调色装饰光斑：位于右下角 */
+    .auth-blob-accent {
+        @apply bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-400/20 opacity-50;
+    }
+
+    /* 玻璃拟态装饰卡片：半透明磨砂质感背景 */
+    .auth-decorative-card {
+        @apply relative aspect-4/3 w-full bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-[2rem] shadow-2xl overflow-hidden hover:scale-[1.02] transition-transform duration-500;
+    }
+
+    /* 卡片内部的网格点阵背景 */
+    .auth-dot-pattern {
+        @apply absolute inset-0 bg-[length:20px_20px] opacity-50;
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    }
+
+    /* 深色模式下的网格点阵颜色调整 */
+    :where(.dark) .auth-dot-pattern {
+        background-image: radial-gradient(#334155 1px, transparent 1px);
+    }
+
+    /* 悬浮日语徽章：左下和右上的装饰性文字标签 */
+    .auth-floating-badge {
+        @apply absolute text-lg py-2 px-6 bg-white dark:bg-slate-700 hover:bg-white/90 shadow-lg border-none animate-bounce;
+    }
+
+    /* --- 表单组件样式 (Form Components) --- */
+
+    /* 登录/注册切换栏容器 */
+    .auth-tabs-list {
+        @apply grid w-full grid-cols-2 mb-6 h-12 p-1 bg-muted/50 rounded-xl;
+    }
+
+    /* 切换选项按钮样式 */
+    .auth-tabs-trigger {
+        @apply rounded-lg text-base font-bold data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all;
+    }
+
+    /* 登录/注册表单的基础卡片容器 */
+    .auth-card {
+        @apply border-border/50 shadow-xl rounded-3xl overflow-hidden;
+    }
+
+    /* 表单卡片头部样式 */
+    .auth-card-header {
+        @apply space-y-1 text-center bg-card/50 pb-6;
+    }
+}

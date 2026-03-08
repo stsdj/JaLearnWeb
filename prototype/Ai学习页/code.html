@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KanJi AI 学习助手</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=M+PLUS+Rounded+1c:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+    :root {--background: 0.985 0.01 240;
+        --foreground: 0.20 0.04 250;--card: 1 0 0;
+        --card-foreground: 0.20 0.04 250;
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.04 250;--primary: 0.58 0.18 255;
+        --primary-foreground: 0.99 0.01 255;--secondary: 0.88 0.15 145;
+        --secondary-foreground: 0.35 0.1 150;--accent: 0.72 0.16 25;
+        --accent-foreground: 0.99 0.01 25;
+        --muted: 0.95 0.02 250;
+        --muted-foreground: 0.50 0.05 250;
+        --destructive: 0.60 0.18 25;
+        --destructive-foreground: 1 0 0;--border: 0.93 0.02 245;
+        --input: 0.93 0.02 245;
+        --ring: 0.58 0.18 255;--chart-1: 0.60 0.18 255; 
+        --chart-2: 0.85 0.15 145; 
+        --chart-3: 0.75 0.15 25;  
+        --chart-4: 0.85 0.12 200; 
+        --chart-5: 0.65 0.15 280;--sidebar: 0.97 0.015 250;
+        --sidebar-foreground: 0.25 0.04 250;
+        --sidebar-primary: 0.58 0.18 255;
+        --sidebar-primary-foreground: 1 0 0;--sidebar-accent: 0.92 0.04 250;
+        --sidebar-accent-foreground: 0.58 0.18 255;
+        --sidebar-border: 0.93 0.02 245;
+        --sidebar-ring: 0.58 0.18 255;--radius: 1rem;
+    }
+    .dark {--background: 0.15 0.03 260;
+        --foreground: 0.95 0.01 260;
+        --card: 0.20 0.03 260;
+        --card-foreground: 0.95 0.01 260;
+        --primary: 0.70 0.14 250;
+        --primary-foreground: 0.1 0.02 260;
+        --secondary: 0.35 0.08 145;
+        --secondary-foreground: 0.9 0.05 145;
+        --accent: 0.75 0.15 30;
+        --accent-foreground: 0.1 0.02 30;
+        --muted: 0.25 0.03 260;
+        --muted-foreground: 0.75 0.02 260;
+        --border: 0.28 0.03 260;
+        --input: 0.28 0.03 260;
+        --sidebar: 0.18 0.03 260;
+        --sidebar-border: 0.25 0.03 260;
+    }
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background-color: oklch(var(--muted-foreground) / 0.3);
+        border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+        background-color: oklch(var(--muted-foreground) / 0.3);
+    }
+    .grammar-tag {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .grammar-tag:hover {
+        background-color: oklch(var(--muted) / 0.5);
+        border-radius: 4px;
+    }
+</style>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    border: "oklch(var(--border))",
+                    input: "oklch(var(--input))",
+                    ring: "oklch(var(--ring))",
+                    background: "oklch(var(--background))",
+                    foreground: "oklch(var(--foreground))",
+                    primary: {
+                        DEFAULT: "oklch(var(--primary))",
+                        foreground: "oklch(var(--primary-foreground))",
+                    },
+                    secondary: {
+                        DEFAULT: "oklch(var(--secondary))",
+                        foreground: "oklch(var(--secondary-foreground))",
+                    },
+                    destructive: {
+                        DEFAULT: "oklch(var(--destructive))",
+                        foreground: "oklch(var(--destructive-foreground))",
+                    },
+                    muted: {
+                        DEFAULT: "oklch(var(--muted))",
+                        foreground: "oklch(var(--muted-foreground))",
+                    },
+                    accent: {
+                        DEFAULT: "oklch(var(--accent))",
+                        foreground: "oklch(var(--accent-foreground))",
+                    },
+                    popover: {
+                        DEFAULT: "oklch(var(--popover))",
+                        foreground: "oklch(var(--popover-foreground))",
+                    },
+                    card: {
+                        DEFAULT: "oklch(var(--card))",
+                        foreground: "oklch(var(--card-foreground))",
+                    },
+                    sidebar: {
+                        DEFAULT: "oklch(var(--sidebar))",
+                        foreground: "oklch(var(--sidebar-foreground))",
+                        primary: "oklch(var(--sidebar-primary))",
+                        'primary-foreground': "oklch(var(--sidebar-primary-foreground))",
+                        accent: "oklch(var(--sidebar-accent))",
+                        'accent-foreground': "oklch(var(--sidebar-accent-foreground))",
+                        border: "oklch(var(--sidebar-border))",
+                        ring: "oklch(var(--sidebar-ring))",
+                    },
+                },
+                fontFamily: {
+                    "display": ["Lexend", "sans-serif"],
+                    "japanese": ["M PLUS Rounded 1c", "sans-serif"],
+                },
+                borderRadius: {
+                    "lg": "var(--radius)",
+                    "md": "calc(var(--radius) - 2px)",
+                    "sm": "calc(var(--radius) - 4px)",
+                    "xl": "calc(var(--radius) + 4px)",
+                    "2xl": "calc(var(--radius) + 8px)",
+                },
+            },
+        },
+    }
+</script>
+</head>
+<body class="bg-background text-foreground font-display h-screen flex overflow-hidden selection:bg-primary selection:text-primary-foreground">
+<aside class="w-64 flex flex-col border-r border-sidebar-border bg-sidebar hidden md:flex shrink-0 transition-colors duration-300">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-full bg-sidebar-primary flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-sidebar-primary/30 overflow-hidden">
+<span class="material-symbols-outlined text-white">translate</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-sidebar-foreground">KanJi AI</h1>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4 overflow-y-auto">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-sidebar-accent text-sidebar-accent-foreground font-bold" href="#">
+<span class="material-symbols-outlined fill-1">style</span>
+<span>卡片学习</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors text-sidebar-foreground/70" href="#">
+<span class="material-symbols-outlined">translate</span>
+<span class="font-medium">翻译</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors text-sidebar-foreground/70" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-medium">收藏夹</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors text-sidebar-foreground/70" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-medium">词库</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors text-sidebar-foreground/70" href="#">
+<span class="material-symbols-outlined">record_voice_over</span>
+<span class="font-medium">影子跟写</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors text-sidebar-foreground/70" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-medium">AI</span>
+</a>
+</nav>
+<div class="p-4 border-t border-sidebar-border">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-sidebar-accent/50 cursor-pointer hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors group">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-sidebar-primary" data-alt="User profile avatar showing a stylized fox illustration" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBodAExFJkrHibOjrQ9b3c6T1NuYZR7SgbEA5ERkO7AhOwyZLb9T_ASZ2j8bNvUJD2miOi1LMjokimngjW5mxrjbu0Tt0hFaGy11OZ45-2zFj2LeXdyeTKu7BAKZJsJo1tluMBbEVu49_36sFSVi_scGe-xym34KDSWC4dTJ_WVYc6J_Pn4OBOYB6ZCKO9BGRcVOhKexSzir4m4oaWSo4eA3lPvNCzx5mEDAJqn36Jf_5TJxJEt7s5HMSovCzs-ReOwAe_oiuN-BNc");'></div>
+<div class="flex flex-col overflow-hidden">
+<p class="font-bold text-sm truncate text-sidebar-foreground group-hover:text-sidebar-accent-foreground">Alex Chen</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-muted-foreground group-hover:text-sidebar-accent-foreground">settings</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 bg-background relative">
+<header class="h-20 border-b border-border flex items-center justify-between px-6 bg-background/80 backdrop-blur-md z-10">
+<h2 class="text-xl font-bold text-foreground flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+            AI学习助手
+        </h2>
+<div class="flex items-center gap-6">
+<div class="h-8 w-px bg-border hidden sm:block"></div>
+<div class="flex gap-2">
+<button class="size-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-muted/80 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-destructive rounded-full border border-background"></span>
+</button>
+<button class="size-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-hidden flex flex-col md:flex-row">
+<div class="flex-1 flex flex-col p-4 md:p-8 overflow-y-auto">
+<div class="flex-1 bg-card text-card-foreground rounded-2xl shadow-sm border border-border flex flex-col min-h-[500px]">
+<div class="px-6 py-4 border-b border-border flex items-center justify-between">
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            分析
+                        </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted text-muted-foreground font-medium text-sm hover:bg-muted/80 transition-colors">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                            润色
+                        </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted text-muted-foreground font-medium text-sm hover:bg-muted/80 transition-colors">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+                            翻译
+                        </button>
+</div>
+<div class="text-muted-foreground text-xs font-medium uppercase tracking-wider">输入模式：日语</div>
+</div>
+<div class="flex-1 flex flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x divide-border">
+<div class="flex-1 p-6 flex flex-col gap-4">
+<label class="text-xs font-bold text-muted-foreground uppercase">原文</label>
+<textarea class="w-full h-full resize-none bg-transparent border-none focus:ring-0 text-lg leading-loose font-japanese text-foreground placeholder-muted-foreground outline-none" placeholder="在此粘贴日语文本进行分析...
+例如：昨日の夜、友達と美味しい寿司を食べに行きました。"></textarea>
+<div class="flex justify-between items-center text-muted-foreground text-xs">
+<span>0 字符</span>
+<button class="hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">content_paste</span>
+                                粘贴
+                            </button>
+</div>
+</div>
+<div class="flex-1 bg-muted/20 p-6 flex flex-col gap-4">
+<label class="text-xs font-bold text-muted-foreground uppercase flex items-center justify-between">
+                            分析结果
+                            <span class="text-primary cursor-pointer hover:underline text-[10px] normal-case">下载 PDF</span>
+</label>
+<div class="font-japanese text-xl leading-[2.5] text-foreground">
+<span class="group relative inline-block cursor-help hover:bg-primary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-primary/50 pb-0.5">
+                                昨日
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">名词：昨天</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-secondary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-secondary/50 pb-0.5 text-muted-foreground">
+                                の
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">助词：所属</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-primary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-primary/50 pb-0.5">
+                                夜
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">名词：晚上</span>
+</span>
+<span class="text-muted-foreground">、</span>
+<span class="group relative inline-block cursor-help hover:bg-primary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-primary/50 pb-0.5">
+                                友達
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">名词：朋友</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-secondary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-secondary/50 pb-0.5 text-muted-foreground">
+                                と
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">助词：和...</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-accent/10 rounded px-1 -mx-1 transition-colors border-b-2 border-accent/50 pb-0.5">
+                                美味しい
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">形容词：美味的</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-primary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-primary/50 pb-0.5">
+                                寿司
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">名词：寿司</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-secondary/10 rounded px-1 -mx-1 transition-colors border-b-2 border-secondary/50 pb-0.5 text-muted-foreground">
+                                を
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">助词：宾语标记</span>
+</span>
+<span class="group relative inline-block cursor-help hover:bg-primary/20 rounded px-1 -mx-1 transition-colors border-b-2 border-primary pb-0.5">
+                                食べに行きました
+                                <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-popover text-popover-foreground border border-border shadow-lg text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">动词短语：去吃了</span>
+</span>
+<span class="text-muted-foreground">。</span>
+</div>
+<div class="mt-auto bg-card border border-border rounded-xl p-4 shadow-sm">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-accent">lightbulb</span>
+<h4 class="font-bold text-sm text-foreground">AI 洞察</h4>
+</div>
+<div class="space-y-3">
+<div class="flex gap-3 text-sm items-start">
+<div class="size-6 rounded-full bg-secondary/10 text-secondary-foreground flex items-center justify-center shrink-0 text-xs font-bold">1</div>
+<div>
+<p class="text-muted-foreground"><span class="font-bold text-foreground">食べに行きました</span> 是标准的礼貌过去式。</p>
+</div>
+</div>
+<div class="flex gap-3 text-sm items-start">
+<div class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 text-xs font-bold">2</div>
+<div>
+<p class="text-muted-foreground">尝试使用 <span class="font-bold text-foreground">絶品 (Zeppin)</span> 代替 <span class="font-bold text-foreground">美味しい</span>，听起来更地道。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside class="w-full md:w-80 border-l border-sidebar-border bg-sidebar flex flex-col shrink-0">
+<div class="p-4 border-b border-sidebar-border flex items-center justify-between">
+<h3 class="font-bold text-lg text-sidebar-foreground">角色扮演道场</h3>
+<span class="px-2 py-1 rounded bg-secondary/10 text-secondary-foreground text-xs font-bold uppercase">在线</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 bg-muted/20">
+<div class="text-center text-xs text-muted-foreground my-2">今天, 10:23 AM</div>
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-primary shrink-0 flex items-center justify-center text-primary-foreground" data-alt="AI Bot avatar icon">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<div class="bg-card p-3 rounded-2xl rounded-tl-none shadow-sm border border-border">
+<p class="text-sm font-japanese text-card-foreground">いらっしゃいませ！何名様ですか？</p>
+<p class="text-xs text-muted-foreground mt-1 italic">欢迎光临！请问几位？</p>
+</div>
+<div class="flex gap-2">
+<button class="size-6 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-primary">
+<span class="material-symbols-outlined text-[14px]">volume_up</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex gap-3 flex-row-reverse">
+<div class="size-8 rounded-full bg-secondary shrink-0 flex items-center justify-center text-secondary-foreground border-2 border-background shadow-md" data-alt="User avatar">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%] items-end">
+<div class="bg-secondary p-3 rounded-2xl rounded-tr-none shadow-md shadow-secondary/20 text-secondary-foreground">
+<p class="text-sm font-japanese">二人です。</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-primary shrink-0 flex items-center justify-center text-primary-foreground" data-alt="AI Bot avatar icon">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<div class="bg-card p-3 rounded-2xl rounded-tl-none shadow-sm border border-border">
+<div class="flex space-x-1 mb-1">
+<div class="size-1.5 bg-muted-foreground rounded-full animate-bounce"></div>
+<div class="size-1.5 bg-muted-foreground rounded-full animate-bounce delay-100"></div>
+<div class="size-1.5 bg-muted-foreground rounded-full animate-bounce delay-200"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-2 bg-muted/20 flex gap-2 overflow-x-auto no-scrollbar">
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-card border border-border text-muted-foreground text-xs font-medium hover:border-primary hover:text-primary transition-colors">
+                    喫煙席ですか？
+                </button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-card border border-border text-muted-foreground text-xs font-medium hover:border-primary hover:text-primary transition-colors">
+                    予約しています。
+                </button>
+</div>
+<div class="p-4 bg-sidebar border-t border-sidebar-border">
+<div class="flex items-center gap-2 bg-muted/50 rounded-full px-2 py-2 border border-input focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-all">
+<button class="size-8 rounded-full bg-card flex items-center justify-center text-muted-foreground shadow-sm hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-1 px-2 text-foreground placeholder-muted-foreground" placeholder="输入消息..." type="text"/>
+<button class="size-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<button class="md:hidden fixed bottom-6 right-6 size-14 rounded-full bg-primary text-primary-foreground shadow-xl shadow-primary/40 flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-[28px]">chat_bubble</span>
+</button>
+</body></html>
